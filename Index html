@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Arial;
+  background: #111827;
+  color: white;
+  padding: 24px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<h1>GK Quiz</h1>
+<p id="score">Score: 0</p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="result"></p>
+<button id="next" hidden onclick="advance()">Next</button>
+
+<script>
+const questions = [
+  ["ভারতের রাজধানী?", ["মুম্বাই", "নয়াদিল্লি", "কলকাতা"], 1],
+  ["পৃথিবীর বৃহত্তম মহাসাগর?", ["প্রশান্ত", "ভারত", "আটলান্টিক"], 0],
+  ["ভারতের জাতীয় পশু?", ["সিংহ", "বাঘ", "হাতি"], 1]
+];
+let i = 0, score = 0;
+
+function show() {
+  document.getElementById("question").innerText = questions[i][0];
+  const box = document.getElementById("options");
+  box.innerHTML = "";
+  document.getElementById("result").innerText = "";
+  document.getElementById("next").hidden = true;
+  questions[i][1].forEach((answer, j) => {
+    const b = document.createElement("button");
+    b.innerText = answer;
+    b.onclick = () => {
+      const correct = j === questions[i][2];
+      if (correct) score++;
+      document.getElementById("score").innerText = "Score: " + score;
+      document.getElementById("result").innerText = correct ? "Correct!" : "Wrong!";
+      box.querySelectorAll("button").forEach(el => el.disabled = true);
+      document.getElementById("next").hidden = false;
+    };
+    box.appendChild(b);
+  });
+}
+
+function advance() {
+  i++;
+  if (i < questions.length) show();
+  else {
+    document.getElementById("question").innerText =
+      "Final score: " + score + "/" + questions.length;
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").innerText = "";
+    document.getElementById("next").innerText = "Restart";
+    document.getElementById("next").onclick = () => location.reload();
+  }
+}
+show();
+</script>
+</body>
+</html>
